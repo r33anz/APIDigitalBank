@@ -14,7 +14,12 @@ def create_app(config_name="development"):
 
     # Registrar controladores (blueprints) <--- AQUÍ VA
     from .controllers.auth_controller import auth_bp
+    from .controllers.account_controller import account_bp
+    from .controllers.admin_controller import admin_bp
+
     app.register_blueprint(auth_bp, url_prefix="/api/auth")
+    app.register_blueprint(account_bp, url_prefix="/api/accounts")
+    app.register_blueprint(admin_bp, url_prefix="/api/admin")
 
     # Importar modelos para que Flask-Migrate los detecte
     from . import models  # noqa
